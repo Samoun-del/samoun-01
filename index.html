@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>គណិតវិទ្យា ថ្នាក់ទី៦ | វិធីបូក និងវិធីដកចំនួនទសភាគ - លោកគ្រូ មិច សំអូន</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts for Khmer -->
+    <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Kantumruy Pro', 'Inter', sans-serif;
+        }
+        .bg-banner {
+            background-color: #0d3493;
+            background-image: radial-gradient(#1e4ed8 1.5px, transparent 1.5px);
+            background-size: 24px 24px;
+        }
+        /* ម៉ូដែលក្តារខៀនសាលារៀន */
+        .chalkboard {
+            background-color: #0d2c1d;
+            background-image: radial-gradient(#153e2a 1px, transparent 0);
+            background-size: 16px 16px;
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.8), 0 10px 15px -3px rgba(0,0,0,0.3);
+            border: 12px solid #5c4033; /* គែមឈើ */
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body class="bg-slate-100 min-h-screen">
+
+    <!-- ==================== ផ្នែកក្បាលកម្មវិធី (HEADER BANNER) ==================== -->
+    <div class="bg-banner p-6 text-white text-center shadow-lg relative border-b-4 border-yellow-400">
+        <div class="inline-flex items-center bg-yellow-400 text-slate-950 px-5 py-1.5 rounded-full text-sm font-bold shadow-md mb-4 gap-2">
+            <span>🎓</span> ឧបករណ៏ជំនួយការបង្រៀនរបស់ លោកគ្រូ មិច សំអូន
+        </div>
+        <h1 class="text-2xl md:text-4xl font-extrabold text-yellow-400 tracking-wide mb-3">
+            វិធីបូក និងវិធីដកចំនួនទសភាគ <span class="text-white">||</span> ថ្នាក់ទី៦
+        </h1>
+        <p class="text-sm md:text-base text-blue-100 font-medium max-w-2xl mx-auto mb-2">
+            មេរៀនទី៣៖ បូក/ដកចំនួនទសភាគនឹងចំនួនគត់, បូក/ដកចំនួនទសភាគនឹងទសភាគ, និងការប៉ាន់ស្មាន
+        </p>
+        <p class="text-xs md:text-sm text-yellow-300 font-semibold">
+            រៀបចំ និងបង្រៀនដោយ៖ លោកគ្រូ មិច សំអូន
+        </p>
+    </div>
+
+    <!-- ==================== ផ្នែកមាតិកាកម្មវិធី ==================== -->
+    <div class="max-w-7xl mx-auto p-4 md:p-6 grid grid-cols-1 lg:grid-cols-3 gap-6">
+        
+        <!-- ផ្នែកខាងឆ្វេង៖ ប្រអប់ឧបករណ៍គណនា និងបំណកស្រាយ (២ ភាគ ៣ នៃអេក្រង់) -->
+        <div class="lg:col-span-2 space-y-6">
+            
+            <!-- ក្តារជ្រើសរើសផ្ទាំងឧបករណ៍ -->
+            <div class="bg-white p-2 rounded-2xl shadow-sm border border-slate-200 flex flex-wrap gap-1">
+                <button onclick="switchTab('standard')" id="tabStandard" class="flex-1 py-2.5 px-4 rounded-xl font-bold text-sm transition bg-blue-600 text-white shadow-sm">
+                    ➕ ប្រមាណវិធីជួរឈរ (២ ឬ ៣ ចំនួន)
+                </button>
+                <button onclick="switchTab('estimation')" id="tabEstimation" class="flex-1 py-2.5 px-4 rounded-xl font-bold text-sm transition text-slate-600 hover:bg-slate-50">
+                    🎯 វិធីប៉ាន់ស្មានផលបូក-ដក
+                </button>
+            </div>
+
+            <!-- ផ្ទាំងឧបករណ៍បញ្ចូលលេខ -->
+            <div class="bg-white p-5 rounded-2xl shadow-md border border-slate-200 space-y-4">
+                <div class="flex items-center justify-between border-b pb-2 mb-2">
+                    <span class="font-bold text-slate-700">បញ្ចូលតួលេខគណនា៖</span>
+                    <div id="numberCountToggle" class="flex bg-slate-100 p-1 rounded-xl text-xs">
+                        <button onclick="setNumCount(2)" id="btnCount2" class="px-3 py-1.5 rounded-lg font-bold bg-white text-blue-600 shadow-sm">២ ចំនួន</button>
+                        <button onclick="setNumCount(3)" id="btnCount3" class="px-3 py-1.5 rounded-lg font-bold text-slate-600">៣ ចំនួន</button>
+                    </div>
+                </div>
+
+                <!-- ប្រអប់បញ្ចូលតួលេខ -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 mb-1">ចំនួនទី ១ (Number 1)</label>
+                        <input type="text" id="num1" class="w-full px-3 py-2 text-xl font-bold border rounded-xl focus:outline-none focus:border-blue-500 text-center" value="32.550">
+                    </div>
+                    
+                    <div class="flex flex-col items-center justify-center">
+                        <label class="block text-xs font-bold text-slate-500 mb-1">ប្រមាណវិធី</label>
+                        <select id="mathOp" class="bg-blue-600 text-white font-bold px-4 py-2 rounded-xl text-lg focus:outline-none cursor-pointer">
+                            <option value="add">បូក (+)</option>
+                            <option value="sub" selected>ដក (-)</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 mb-1">ចំនួនទី ២ (Number 2)</label>
+                        <input type="text" id="num2" class="w-full px-3 py-2 text-xl font-bold border rounded-xl focus:outline-none focus:border-blue-500 text-center" value="29.245">
+                    </div>
+                </div>
+
+                <!-- ចំនួនទី ៣ (បង្ហាញតែពេលជ្រើសរើស ៣ចំនួន) -->
+                <div id="num3Container" class="hidden grid grid-cols-1 md:grid-cols-3 gap-4 items-center pt-3 border-t border-dashed">
+                    <div class="md:col-span-2 text-sm font-semibold text-slate-500 text-right">តួទី៣ (សម្រាប់តែវិធីបូកប៉ុណ្ណោះ)៖</div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 mb-1">ចំនួនទី ៣ (Number 3)</label>
+                        <input type="text" id="num3" class="w-full px-3 py-2 text-xl font-bold border rounded-xl focus:outline-none focus:border-blue-500 text-center" value="10">
+                    </div>
+                </div>
+
+                <!-- ប៊ូតុងគណនាលទ្ធផលចម្បង -->
+                <div class="pt-3">
+                    <button onclick="calculate()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 rounded-xl shadow-md transition flex items-center justify-center gap-2 text-lg">
+                        🧮 គណនាលទ្ធផល
+                    </button>
+                </div>
+
+                <!-- ប៊ូតុងបញ្ជាផ្សេងៗ -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-3 pt-3 border-t">
+                    <button onclick="clearInputs()" class="w-full bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold py-2 rounded-xl text-xs transition">
+                        🧹 លុបសម្អាតលេខ
+                    </button>
+                    <div class="md:col-span-2 flex border border-slate-300 rounded-xl p-1 bg-white">
+                        <input type="text" id="saveTitle" class="w-full px-2 text-xs focus:outline-none" placeholder="សរសេរឈ្មោះចំណងជើងលំហាត់...">
+                        <button onclick="saveCurrent()" class="bg-yellow-500 hover:bg-yellow-600 text-slate-950 font-bold px-4 py-1 text-xs rounded-lg transition shrink-0">
+                            💾 រក្សាទុក
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ក្តារខៀនបង្ហាញលទ្ធផលជួរឈរ (Classroom Chalkboard) -->
+            <div class="chalkboard p-6 text-white text-center flex flex-col items-center justify-center min-h-[300px]">
+                <div id="boardTitle" class="text-sm font-bold text-yellow-300 mb-4 tracking-wider uppercase border-b border-dashed border-emerald-800 pb-2 w-full">
+                    🎓 ក្តារខៀនប្រមាណវិធីជួរឈរ
+                </div>
+                
+                <!-- ផ្ទាំងគំនូរលេខជួរឈរ -->
+                <div id="chalkboardOutput" class="py-6 overflow-x-auto flex justify-center items-center w-full">
+                    <span class="text-emerald-500/80 text-base">សូមចុចប៊ូតុង «គណនាលទ្ធផល» ខាងលើ ដើម្បីបង្ហាញប្រមាណវិធីលើក្តារខៀន</span>
+                </div>
+
+                <!-- កែសម្រួល៖ បង្ហាញសេចក្តីសន្និដ្ឋាន «ដូចនេះ» ផ្ទាល់នៅលើក្តារខៀន (លុបមេក្រូ និងសំឡេងចេញទាំងស្រុង) -->
+                <div id="conclusionContainer" class="mt-6 pt-4 border-t border-dashed border-emerald-800 w-full text-center hidden">
+                    <span id="conclusionText" class="text-yellow-300 font-bold text-2xl tracking-wide">ដូចនេះ ... = ...</span>
+                </div>
+            </div>
+
+            <!-- វិធាន និងច្បាប់គ្រឹះក្នុងការគណនា -->
+            <div class="bg-white p-5 rounded-2xl shadow-md border border-slate-200 space-y-4">
+                <h3 class="text-base font-bold text-slate-800 border-b pb-2 flex items-center gap-1.5">
+                    📜 វិធាន និងច្បាប់គ្រឹះក្នុងការគណនា (មេរៀនទី៣)
+                </h3>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- វិធីបូក -->
+                    <div class="p-3.5 bg-blue-50/50 rounded-xl border border-blue-100">
+                        <span class="font-bold text-blue-800 text-sm block mb-1">➕ វិធានវិធីបូកចំនួនទសភាគ៖</span>
+                        <p class="text-[11px] text-slate-600 leading-relaxed space-y-1">
+                            <strong>១. បូកទសភាគនឹងចំនួនគត់៖</strong> សរសេរចំនួនដែលជាតួបូកឱ្យត្រូវតាមខ្ទង់។ ថែមចំណុចទសភាគនិងសូន្យឱ្យចំនួនគត់ ដើម្បីបានចំនួនខ្ទង់នៅផ្នែកទសភាគដូចគ្នា រួចធ្វើប្រមាណវិធីបូកដូចចំនួនគត់ និងដាក់ចំណុចទសភាគនៅផលបូកឱ្យចំទីតាំង។<br>
+                            <strong class="block mt-1">២. បូកទសភាគនឹងទសភាគ៖</strong> សរសេរចំនួនដែលជាតួបូកឱ្យត្រូវតាមខ្ទង់ ហើយចំណុចទសភាគឱ្យត្រង់គ្នាពីលើចុះក្រោម។ ថែមសូន្យនៅខ្ទង់ទំនេរ ដើម្បីបានចំនួនខ្ទង់ស្មើគ្នា រួចធ្វើប្រមាណវិធីបូកដូចចំនួនគត់ និងដាក់ចំណុចទសភាគនៅផលបូកឱ្យចំទីតាំង។
+                        </p>
+                    </div>
+
+                    <!-- វិធីដក -->
+                    <div class="p-3.5 bg-red-50/50 rounded-xl border border-red-100">
+                        <span class="font-bold text-red-800 text-sm block mb-1">➖ វិធានវិធីដកចំនួនទសភាគ៖</span>
+                        <p class="text-[11px] text-slate-600 leading-relaxed">
+                            <strong>១. ដកទសភាគមានខ្ទង់ស្មើគ្នា៖</strong> សរសេរចំនួនដែលជាតួដកឱ្យត្រូវតាមខ្ទង់ ហើយចំណុចទសភាគឱ្យត្រង់គ្នាពីលើចុះក្រោម រួចធ្វើប្រមាណវិធីដកដូចចំនួនគត់ និងដាក់ចំណុចទសភាគនៅផលដកឱ្យចំទីតាំងរបស់វា。 <br>
+                            <strong class="block mt-1">២. ដកទសភាគខ្ទង់មិនស្មើគ្នា៖</strong> សរសេរចំនួនដែលជាតួដកឱ្យត្រូវតាមខ្ទង់ ហើយចំណុចទសភាគឱ្យត្រង់គ្នាពីលើចុះក្រោម។ ថែមសូន្យឱ្យផ្នែកទសភាគ ដើម្បីមានចំនួនខ្ទង់ស្មើគ្នា រួចធ្វើប្រមាណវិធីដកដូចចំនួនគត់ និងដាក់ចំណុចទសភាគនៅផលដកឱ្យចំទីតាំងរបស់វា។<br>
+                            <strong class="block mt-1">៣. ដកចំនួនគត់នឹងទសភាគ៖</strong> សរសេរចំនួនដែលជាតួដកឱ្យត្រូវតាមខ្ទង់។ ថែមចំណុចទសភាគ និងសូន្យឱ្យចំនួនគត់ ដើម្បីបានចំនួនខ្ទង់នៅផ្នែកទសភាគដូចគ្នា រួចធ្វើប្រមាណវិធីដកដូចចំនួនគត់ និងដាក់ចំណុចទសភាគនៅផលដកឱ្យចំទីតាំងរបស់វា។
+                        </p>
+                    </div>
+                </div>
+
+                <!-- ការប៉ាន់ស្មាន -->
+                <div class="p-3.5 bg-amber-50/50 rounded-xl border border-amber-100">
+                    <span class="font-bold text-amber-800 text-sm block mb-1">🎯 វិធាននៃការប៉ាន់ស្មាន៖</span>
+                    <p class="text-[11px] text-slate-600 leading-relaxed">
+                        ដើម្បីប៉ាន់ស្មានផលបូក ឬផលដកចំនួនទសភាគ យើងត្រូវ<strong>បង្គត់ចំនួនទសភាគឱ្យទៅជាចំនួនគត់</strong> រួចធ្វើប្រមាណវិធីបូក ឬដក។
+                    </p>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- ==================== ផ្នែកខាងស្តាំ៖ កន្លែងរក្សាទុក (STORAGE PANEL) ==================== -->
+        <div class="space-y-6">
+            <div class="bg-white p-5 rounded-2xl shadow-md border border-slate-200 h-full flex flex-col">
+                <div class="flex items-center justify-between pb-3 border-b border-slate-200 mb-4">
+                    <h2 class="text-base font-bold text-slate-800 flex items-center gap-1.5">
+                        🗄️ បញ្ជីលំហាត់ដែលរក្សាទុក
+                    </h2>
+                    <button onclick="clearAllSaved()" class="text-xs text-red-500 hover:underline font-semibold">
+                        លុបទាំងអស់
+                    </button>
+                </div>
+
+                <!-- បញ្ជីលំហាត់ដែលរក្សាទុក -->
+                <div id="savedList" class="space-y-3 max-h-[480px] overflow-y-auto pr-1 flex-grow">
+                    <div class="text-center py-8 text-slate-400 text-sm">
+                        មិនទាន់មានលំហាត់រក្សាទុកឡើយ
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ==================== ផ្នែកកូដបញ្ជាអាន និងដំណើរការលេខ (JavaScript) ==================== -->
+    <script>
+        let savedItems = [];
+        let currentTab = 'standard'; 
+        let currentNumCount = 2; 
+
+        // ==================== ប្រព័ន្ធការពារសន្តិសុខ localStorage សម្រាប់ឯកសារ file:// ====================
+        const db = {
+            getItem: function(key) {
+                try {
+                    return localStorage.getItem(key);
+                } catch (e) {
+                    console.warn("Storage access denied. Fallback to memory.");
+                    return this.fallback[key] || null;
+                }
+            },
+            setItem: function(key, val) {
+                try {
+                    localStorage.setItem(key, val);
+                } catch (e) {
+                    this.fallback[key] = val;
+                }
+            },
+            removeItem: function(key) {
+                try {
+                    localStorage.removeItem(key);
+                } catch (e) {
+                    delete this.fallback[key];
+                }
+            },
+            fallback: {}
+        };
+
+        window.onload = function() {
+            switchTab('standard');
+            calculate(); // ដំណើរការគណនាស្វ័យប្រវត្តិតាំងពីបើកដំបូង
+            try {
+                const stored = db.getItem("teacherMichSavedDecimals_L3");
+                if (stored) {
+                    savedItems = JSON.parse(stored);
+                }
+            } catch (e) {
+                savedItems = [];
+            }
+            if (!savedItems || !Array.isArray(savedItems)) {
+                savedItems = [];
+            }
+            renderSavedList();
+        };
+
+        function switchTab(tab) {
+            currentTab = tab;
+            const tStd = document.getElementById("tabStandard");
+            const tEst = document.getElementById("tabEstimation");
+
+            if(tStd) tStd.className = "flex-1 py-2.5 px-4 rounded-xl font-bold text-sm transition text-slate-600 hover:bg-slate-50";
+            if(tEst) tEst.className = "flex-1 py-2.5 px-4 rounded-xl font-bold text-sm transition text-slate-600 hover:bg-slate-50";
+
+            if (tab === 'standard') {
+                if(tStd) tStd.className = "flex-1 py-2.5 px-4 rounded-xl font-bold text-sm transition bg-blue-600 text-white shadow-sm";
+                document.getElementById("numberCountToggle").style.visibility = "visible";
+            } else {
+                if(tEst) tEst.className = "flex-1 py-2.5 px-4 rounded-xl font-bold text-sm transition bg-blue-600 text-white shadow-sm";
+                document.getElementById("numberCountToggle").style.visibility = "visible";
+            }
+            document.getElementById("chalkboardOutput").innerHTML = `<span class="text-emerald-500/80 text-base">សូមចុចប៊ូតុង «គណនាលទ្ធផល» ខាងលើ ដើម្បីបង្ហាញប្រមាណវិធីលើក្តារខៀន</span>`;
+            
+            // លាក់ប្រអប់ដូចនេះ
+            document.getElementById("conclusionContainer").classList.add("hidden");
+        }
+
+        function setNumCount(count) {
+            currentNumCount = count;
+            const btn2 = document.getElementById("btnCount2");
+            const btn3 = document.getElementById("btnCount3");
+            const num3Container = document.getElementById("num3Container");
+            const mathOp = document.getElementById("mathOp");
+
+            if(btn2) btn2.className = "px-3 py-1.5 rounded-lg font-bold text-slate-600";
+            if(btn3) btn3.className = "px-3 py-1.5 rounded-lg font-bold text-slate-600";
+
+            if (count === 2) {
+                if(btn2) btn2.className = "px-3 py-1.5 rounded-lg font-bold bg-white text-blue-600 shadow-sm";
+                if(num3Container) num3Container.classList.add("hidden");
+                if(mathOp) mathOp.disabled = false;
+            } else {
+                if(btn3) btn3.className = "px-3 py-1.5 rounded-lg font-bold bg-white text-blue-600 shadow-sm";
+                if(num3Container) num3Container.classList.remove("hidden");
+                if(mathOp) {
+                    mathOp.value = "add"; 
+                    mathOp.disabled = true;
+                }
+            }
+            document.getElementById("chalkboardOutput").innerHTML = `<span class="text-emerald-500/80 text-base">សូមចុចប៊ូតុង «គណនាលទ្ធផល» ខាងលើ ដើម្បីបង្ហាញប្រមាណវិធីលើក្តារខៀន</span>`;
+            document.getElementById("conclusionContainer").classList.add("hidden");
+        }
+
+        // ==================== ក្បួនដោះស្រាយ និងបញ្ចេញតួលេខ ត្រីគុណ (Carry) និងការខ្ចី (Borrow) ====================
+
+        function getAdditionCarrying(val1, val2) {
+            let len = val1.length;
+            let carrying = Array(len).fill('');
+            let carry = 0;
+            for (let i = len - 1; i >= 0; i--) {
+                if (val1[i] === '.') continue;
+                let d1 = parseInt(val1[i]) || 0;
+                let d2 = parseInt(val2[i]) || 0;
+                let sum = d1 + d2 + carry;
+                if (sum >= 10) {
+                    carry = Math.floor(sum / 10);
+                    let nextIdx = i - 1;
+                    if (nextIdx >= 0 && val1[nextIdx] === '.') nextIdx--;
+                    if (nextIdx >= 0) carrying[nextIdx] = carry.toString();
+                } else {
+                    carry = 0;
+                }
+            }
+            return carrying;
+        }
+
+        function getAdditionCarrying3(val1, val2, val3) {
+            let len = val1.length;
+            let carrying = Array(len).fill('');
+            let carry = 0;
+            for (let i = len - 1; i >= 0; i--) {
+                if (val1[i] === '.') continue;
+                let d1 = parseInt(val1[i]) || 0;
+                let d2 = parseInt(val2[i]) || 0;
+                let d3 = parseInt(val3[i]) || 0;
+                let sum = d1 + d2 + d3 + carry;
+                if (sum >= 10) {
+                    carry = Math.floor(sum / 10);
+                    let nextIdx = i - 1;
+                    if (nextIdx >= 0 && val1[nextIdx] === '.') nextIdx--;
+                    if (nextIdx >= 0) carrying[nextIdx] = carry.toString();
+                } else {
+                    carry = 0;
+                }
+            }
+            return carrying;
+        }
+
+        function getSubtractionBorrowing(val1, val2) {
+            let len = val1.length;
+            let borrowing = Array(len).fill('');
+            let topDigits = val1.split('').map(x => x === '.' ? '.' : parseInt(x));
+            
+            for (let i = len - 1; i >= 0; i--) {
+                if (val1[i] === '.') continue;
+                let d1 = topDigits[i];
+                let d2 = parseInt(val2[i]) || 0;
+                
+                if (d1 < d2) {
+                    let j = i - 1;
+                    if (j >= 0 && topDigits[j] === '.') j--;
+                    
+                    while (j >= 0 && topDigits[j] === 0) {
+                        topDigits[j] = 9;
+                        borrowing[j] = '9';
+                        j--;
+                        if (j >= 0 && topDigits[j] === '.') j--;
+                    }
+                    
+                    if (j >= 0 && typeof topDigits[j] === 'number') {
+                        topDigits[j] = topDigits[j] - 1;
+                        borrowing[j] = topDigits[j].toString();
+                    }
+                    borrowing[i] = (d1 + 10).toString();
+                    topDigits[i] = d1 + 10;
+                }
+            }
+            return borrowing;
+        }
+
+        // ==================== ប្រព័ន្ធគណនាលេខមេរៀន ====================
+        
+        function calculate() {
+            let num1Str = document.getElementById("num1").value.trim().replace(/[^0-9.]/g, '');
+            let num2Str = document.getElementById("num2").value.trim().replace(/[^0-9.]/g, '');
+            let num3Str = document.getElementById("num3").value.trim().replace(/[^0-9.]/g, '');
+            
+            document.getElementById("num1").value = num1Str;
+            document.getElementById("num2").value = num2Str;
+            document.getElementById("num3").value = num3Str;
+
+            if (num1Str === "" || num2Str === "") {
+                document.getElementById("chalkboardOutput").innerHTML = `<span class="text-slate-400 text-sm">សូមបញ្ចូលលេខឱ្យបានគ្រប់គ្រាន់</span>`;
+                document.getElementById("conclusionContainer").classList.add("hidden");
+                return;
+            }
+
+            // បង្ហាញប្រអប់ដូចនេះ
+            document.getElementById("conclusionContainer").classList.remove("hidden");
+
+            const op = document.getElementById("mathOp").value;
+
+            if (currentTab === 'standard') {
+                document.getElementById("boardTitle").innerText = "🎓 ក្តារខៀនប្រមាណវិធីជួរឈរ";
+                if (currentNumCount === 2) {
+                    document.getElementById("chalkboardOutput").innerHTML = generateChalkboardHtml2(num1Str, num2Str, op);
+                } else {
+                    if (num3Str === "") num3Str = "0";
+                    document.getElementById("chalkboardOutput").innerHTML = generateChalkboardHtml3(num1Str, num2Str, num3Str);
+                }
+            } else {
+                document.getElementById("boardTitle").innerText = "🎯 ក្តារខៀនវិធីប៉ាន់ស្មានផលបូក-ដក";
+                if (currentNumCount === 2) {
+                    document.getElementById("chalkboardOutput").innerHTML = generateEstimationHtml2(num1Str, num2Str, op);
+                } else {
+                    if (num3Str === "") num3Str = "0";
+                    document.getElementById("chalkboardOutput").innerHTML = generateEstimationHtml3(num1Str, num2Str, num3Str);
+                }
+            }
+        }
+
+        // គូរប្រមាណវិធី ២ចំនួន (មានបង្ហាញលេខត្រីគុណ/ខ្ចី)
+        function generateChalkboardHtml2(val1, val2, op) {
+            let parts1 = val1.split('.');
+            let parts2 = val2.split('.');
+            
+            let int1 = parts1[0];
+            let dec1 = parts1[1] || "";
+            let int2 = parts2[0];
+            let dec2 = parts2[1] || "";
+
+            let maxIntLen = Math.max(int1.length, int2.length);
+            let maxDecLen = Math.max(dec1.length, dec2.length);
+
+            let paddedInt1 = int1.padStart(maxIntLen, ' ');
+            let paddedInt2 = int2.padStart(maxIntLen, ' ');
+
+            let rawPaddedDec1 = dec1.padEnd(maxDecLen, '0');
+            let rawPaddedDec2 = dec2.padEnd(maxDecLen, '0');
+
+            let f1 = parseFloat(val1);
+            let f2 = parseFloat(val2);
+            let result = (op === 'add') ? (f1 + f2) : (f1 - f2);
+            let formattedRes = result.toFixed(maxDecLen);
+            
+            let resParts = formattedRes.split('.');
+            let resInt = resParts[0];
+            let resDec = resParts[1] || "";
+            let paddedResInt = resInt.padStart(maxIntLen, ' ');
+
+            // រកតួលេខត្រីគុណ ឬការខ្ចី
+            let s1 = paddedInt1 + (maxDecLen > 0 ? '.' + rawPaddedDec1 : '');
+            let s2 = paddedInt2 + (maxDecLen > 0 ? '.' + rawPaddedDec2 : '');
+            let carryArr = [];
+            if (op === 'add') {
+                carryArr = getAdditionCarrying(s1, s2);
+            } else {
+                carryArr = getSubtractionBorrowing(s1, s2);
+            }
+
+            let hasCarry = carryArr.some(c => c !== '');
+
+            let html = `<table class="mx-auto text-white select-none border-collapse font-mono text-3xl">`;
+            
+            // ជួរទី ០ (ជួរត្រីគុណ/ការខ្ចី)
+            if (hasCarry) {
+                html += `<tr class="text-xs text-yellow-300 font-bold opacity-80"><td class="w-10"></td>`;
+                for (let i = 0; i < carryArr.length; i++) {
+                    if (carryArr[i] === '.') {
+                        html += `<td class="w-4"></td>`;
+                    } else {
+                        html += `<td class="w-8 h-6 text-center select-none">${carryArr[i]}</td>`;
+                    }
+                }
+                html += `</tr>`;
+            }
+
+            // ជួរទី ១
+            html += `<tr><td class="w-10"></td>`;
+            for(let i=0; i<maxIntLen; i++) {
+                html += `<td class="w-8 h-12 text-center">${paddedInt1[i]===' '?'':paddedInt1[i]}</td>`;
+            }
+            if (maxDecLen > 0) {
+                html += `<td class="w-4 text-yellow-300 font-bold">.</td>`;
+                for(let i=0; i<maxDecLen; i++) {
+                    let isAddedZero = i >= dec1.length;
+                    html += `<td class="w-8 h-12 text-center ${isAddedZero?'text-blue-300 font-bold':''}">${rawPaddedDec1[i]}</td>`;
+                }
+            }
+            html += `</tr>`;
+
+            // ជួរទី ២
+            let opChar = op === 'add' ? '+' : '-';
+            html += `<tr><td class="w-10 text-center text-yellow-300 font-bold">${opChar}</td>`;
+            for(let i=0; i<maxIntLen; i++) {
+                html += `<td class="w-8 h-12 text-center">${paddedInt2[i]===' '?'':paddedInt2[i]}</td>`;
+            }
+            if (maxDecLen > 0) {
+                html += `<td class="w-4 text-yellow-300 font-bold">.</td>`;
+                for(let i=0; i<maxDecLen; i++) {
+                    let isAddedZero = i >= dec2.length;
+                    html += `<td class="w-8 h-12 text-center ${isAddedZero?'text-blue-300 font-bold':''}">${rawPaddedDec2[i]}</td>`;
+                }
+            }
+            html += `</tr>`;
+
+            let totalCols = maxIntLen + (maxDecLen > 0 ? 1 + maxDecLen : 0) + 1;
+            html += `<tr><td colspan="${totalCols}" class="h-1 border-b-4 border-dashed border-white"></td></tr>`;
+
+            // ជួរលទ្ធផល
+            html += `<tr><td class="w-10"></td>`;
+            for(let i=0; i<maxIntLen; i++) {
+                html += `<td class="w-8 h-12 text-center text-emerald-400 font-bold">${paddedResInt[i]===' '?'':paddedResInt[i]}</td>`;
+            }
+            if (maxDecLen > 0) {
+                html += `<td class="w-4 text-yellow-300 font-bold">.</td>`;
+                for(let i=0; i<maxDecLen; i++) {
+                    html += `<td class="w-8 h-12 text-center text-emerald-400 font-bold">${resDec[i]}</td>`;
+                }
+            }
+            html += `</tr></table>`;
+
+            // បង្ហាញសេចក្តីសន្និដ្ឋាន «ដូចនេះ»
+            document.getElementById("conclusionText").innerHTML = `ដូចនេះ <span class="text-white">${val1}</span> ${opChar} <span class="text-white">${val2}</span> = <span class="text-yellow-300 font-extrabold">${parseFloat(formattedRes)}</span>`;
+
+            return html;
+        }
+
+        // គូរប្រមាណវិធីបូក ៣ចំនួន
+        function generateChalkboardHtml3(val1, val2, val3) {
+            let parts1 = val1.split('.');
+            let parts2 = val2.split('.');
+            let parts3 = val3.split('.');
+            
+            let int1 = parts1[0], dec1 = parts1[1] || "";
+            let int2 = parts2[0], dec2 = parts2[1] || "";
+            let int3 = parts3[0], dec3 = parts3[1] || "";
+
+            let maxIntLen = Math.max(int1.length, int2.length, int3.length);
+            let maxDecLen = Math.max(dec1.length, dec2.length, dec3.length);
+
+            let paddedInt1 = int1.padStart(maxIntLen, ' ');
+            let paddedInt2 = int2.padStart(maxIntLen, ' ');
+            let paddedInt3 = int3.padStart(maxIntLen, ' ');
+
+            let rawPaddedDec1 = dec1.padEnd(maxDecLen, '0');
+            let rawPaddedDec2 = dec2.padEnd(maxDecLen, '0');
+            let rawPaddedDec3 = dec3.padEnd(maxDecLen, '0');
+
+            let f1 = parseFloat(val1);
+            let f2 = parseFloat(val2);
+            let f3 = parseFloat(val3);
+            let result = f1 + f2 + f3;
+            let formattedRes = result.toFixed(maxDecLen);
+            
+            let resParts = formattedRes.split('.');
+            let resInt = resParts[0];
+            let resDec = resParts[1] || "";
+            let paddedResInt = resInt.padStart(maxIntLen, ' ');
+
+            // រកតួលេខត្រីគុណ ៣តួ
+            let s1 = paddedInt1 + (maxDecLen > 0 ? '.' + rawPaddedDec1 : '');
+            let s2 = paddedInt2 + (maxDecLen > 0 ? '.' + rawPaddedDec2 : '');
+            let s3 = paddedInt3 + (maxDecLen > 0 ? '.' + rawPaddedDec3 : '');
+            let carryArr = getAdditionCarrying3(s1, s2, s3);
+            let hasCarry = carryArr.some(c => c !== '');
+
+            let html = `<table class="mx-auto text-white select-none border-collapse font-mono text-3xl">`;
+            
+            // ជួរទី ០ (ជួរត្រីគុណ)
+            if (hasCarry) {
+                html += `<tr class="text-xs text-yellow-300 font-bold opacity-80"><td class="w-10"></td>`;
+                for (let i = 0; i < carryArr.length; i++) {
+                    if (carryArr[i] === '.') {
+                        html += `<td class="w-4"></td>`;
+                    } else {
+                        html += `<td class="w-8 h-6 text-center select-none">${carryArr[i]}</td>`;
+                    }
+                }
+                html += `</tr>`;
+            }
+
+            // ជួរទី ១
+            html += `<tr><td class="w-10"></td>`;
+            for(let i=0; i<maxIntLen; i++) html += `<td class="w-8 h-12 text-center">${paddedInt1[i]===' '?'':paddedInt1[i]}</td>`;
+            if (maxDecLen > 0) {
+                html += `<td class="w-4 text-yellow-300 font-bold">.</td>`;
+                for(let i=0; i<maxDecLen; i++) html += `<td class="w-8 h-12 text-center ${i>=dec1.length?'text-blue-300 font-bold':''}">${rawPaddedDec1[i]}</td>`;
+            }
+            html += `</tr>`;
+
+            // ជួរទី ២
+            html += `<tr><td class="w-10 text-center text-yellow-300 font-bold">+</td>`;
+            for(let i=0; i<maxIntLen; i++) html += `<td class="w-8 h-12 text-center">${paddedInt2[i]===' '?'':paddedInt2[i]}</td>`;
+            if (maxDecLen > 0) {
+                html += `<td class="w-4 text-yellow-300 font-bold">.</td>`;
+                for(let i=0; i<maxDecLen; i++) html += `<td class="w-8 h-12 text-center ${i>=dec2.length?'text-blue-300 font-bold':''}">${rawPaddedDec2[i]}</td>`;
+            }
+            html += `</tr>`;
+
+            // ជួរទី ៣
+            html += `<tr><td class="w-10"></td>`;
+            for(let i=0; i<maxIntLen; i++) html += `<td class="w-8 h-12 text-center">${paddedInt3[i]===' '?'':paddedInt3[i]}</td>`;
+            if (maxDecLen > 0) {
+                html += `<td class="w-4 text-yellow-300 font-bold">.</td>`;
+                for(let i=0; i<maxDecLen; i++) html += `<td class="w-8 h-12 text-center ${i>=dec3.length?'text-blue-300 font-bold':''}">${rawPaddedDec3[i]}</td>`;
+            }
+            html += `</tr>`;
+
+            let totalCols = maxIntLen + (maxDecLen > 0 ? 1 + maxDecLen : 0) + 1;
+            html += `<tr><td colspan="${totalCols}" class="h-1 border-b-4 border-dashed border-white"></td></tr>`;
+
+            // ជួរលទ្ធផល
+            html += `<tr><td class="w-10"></td>`;
+            for(let i=0; i<maxIntLen; i++) html += `<td class="w-8 h-12 text-center text-emerald-400 font-bold">${paddedResInt[i]===' '?'':paddedResInt[i]}</td>`;
+            if (maxDecLen > 0) {
+                html += `<td class="w-4 text-yellow-300 font-bold">.</td>`;
+                for(let i=0; i<maxDecLen; i++) html += `<td class="w-8 h-12 text-center text-emerald-400 font-bold">${resDec[i]}</td>`;
+            }
+            html += `</tr></table>`;
+
+            document.getElementById("conclusionText").innerHTML = `ដូចនេះ <span class="text-white">${val1}</span> + <span class="text-white">${val2}</span> + <span class="text-white">${val3}</span> = <span class="text-yellow-300 font-extrabold">${parseFloat(formattedRes)}</span>`;
+
+            return html;
+        }
+
+        // ==================== ប្រព័ន្ធគ្រប់គ្រងការប៉ាន់ស្មាន (គំរូសៀវភៅពុម្ពពិតៗ) ====================
+
+        function generateEstimationHtml2(val1, val2, op) {
+            let r1 = Math.round(parseFloat(val1));
+            let r2 = Math.round(parseFloat(val2));
+            let result = (op === 'add') ? (r1 + r2) : (r1 - r2);
+            
+            let leftTableHtml = generateLeftEstimationTable2(val1, val2, op);
+            let rightTableHtml = generateRightEstimationTable2(r1, r2, result, op);
+            let opChar = op === 'add' ? '+' : '-';
+            
+            let html = `
+            <div class="flex flex-col md:flex-row items-center justify-center gap-6 text-white py-4 w-full">
+                <!-- ឆ្វេង៖ ចំនួនពិត -->
+                <div class="border border-emerald-800 p-4 rounded-xl bg-emerald-950/25 text-center min-w-[190px]">
+                    <span class="block text-xs text-slate-400 mb-3 font-semibold">ចំនួនពិត (Real Numbers)</span>
+                    <div class="flex justify-center">${leftTableHtml}</div>
+                </div>
+                
+                <!-- កណ្តាល៖ ព្រួញបង្គត់ទៅបែបត្រីមាត្រ (3D Arrow) -->
+                <div class="flex flex-col items-center justify-center shrink-0">
+                    <svg class="w-32 h-16" viewBox="0 0 120 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M10 20 H80 V10 L110 30 L80 50 V40 H10 Z" fill="#eab308" stroke="#ca8a04" stroke-width="2"/>
+                        <text x="45" y="35" fill="#0f172a" font-family="'Kantumruy Pro', sans-serif" font-size="11" font-weight="bold" text-anchor="middle">បង្គត់ទៅ</text>
+                    </svg>
+                </div>
+                
+                <!-- ស្តាំ៖ ចំនួនប៉ាន់ស្មាន -->
+                <div class="border-2 border-yellow-400 p-4 rounded-xl bg-yellow-400/10 text-center min-w-[190px]">
+                    <span class="block text-xs text-yellow-300 mb-3 font-semibold">ចំនួនប៉ាន់ស្មាន (Estimated)</span>
+                    <div class="flex justify-center">${rightTableHtml}</div>
+                </div>
+            </div>
+            `;
+            
+            // បង្ហាញសេចក្តីសន្និដ្ឋានសម្រាប់ប៉ាន់ស្មាន
+            document.getElementById("conclusionText").innerHTML = `ដូចនេះ <span class="text-white">${val1}</span> ${opChar} <span class="text-white">${val2}</span> &asymp; <span class="text-white">${r1}</span> ${opChar} <span class="text-white">${r2}</span> = <span class="text-yellow-300 font-extrabold">${result}</span>`;
+            return html;
+        }
+
+        function generateEstimationHtml3(val1, val2, val3) {
+            let r1 = Math.round(parseFloat(val1));
+            let r2 = Math.round(parseFloat(val2));
+            let r3 = Math.round(parseFloat(val3));
+            let result = r1 + r2 + r3;
+
+            let leftTableHtml = generateLeftEstimationTable3(val1, val2, val3);
+            let rightTableHtml = generateRightEstimationTable3(r1, r2, r3, result);
+
+            let html = `
+            <div class="flex flex-col md:flex-row items-center justify-center gap-6 text-white py-4 w-full">
+                <!-- ឆ្វេង៖ ចំនួនពិត -->
+                <div class="border border-emerald-800 p-4 rounded-xl bg-emerald-950/25 text-center min-w-[190px]">
+                    <span class="block text-xs text-slate-400 mb-3 font-semibold">ចំនួនពិត (Real Numbers)</span>
+                    <div class="flex justify-center">${leftTableHtml}</div>
+                </div>
+                
+                <!-- កណ្តាល៖ ព្រួញបង្គត់ទៅបែបត្រីមាត្រ (3D Arrow) -->
+                <div class="flex flex-col items-center justify-center shrink-0">
+                    <svg class="w-32 h-16" viewBox="0 0 120 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M10 20 H80 V10 L110 30 L80 50 V40 H10 Z" fill="#eab308" stroke="#ca8a04" stroke-width="2"/>
+                        <text x="45" y="35" fill="#0f172a" font-family="'Kantumruy Pro', sans-serif" font-size="11" font-weight="bold" text-anchor="middle">បង្គត់ទៅ</text>
+                    </svg>
+                </div>
+                
+                <!-- ស្តាំ៖ ចំនួនប៉ាន់ស្មាន -->
+                <div class="border-2 border-yellow-400 p-4 rounded-xl bg-yellow-400/10 text-center min-w-[190px]">
+                    <span class="block text-xs text-yellow-300 mb-3 font-semibold">ចំនួនប៉ាន់ស្មាន (Estimated)</span>
+                    <div class="flex justify-center">${rightTableHtml}</div>
+                </div>
+            </div>
+            `;
+
+            // បង្ហាញសេចក្តីសន្និដ្ឋានសម្រាប់ប៉ាន់ស្មាន ៣ចំនួន
+            document.getElementById("conclusionText").innerHTML = `ដូចនេះ <span class="text-white">${val1}</span> + <span class="text-white">${val2}</span> + <span class="text-white">${val3}</span> &asymp; <span class="text-white">${r1}</span> + <span class="text-white">${r2}</span> + <span class="text-white">${r3}</span> = <span class="text-yellow-300 font-extrabold">${result}</span>`;
+            return html;
+        }
+
+        // --- កូដជំនួយបង្កើតតារាងប្លង់ក្តារខៀនប៉ាន់ស្មាន (Helper Functions) ---
+
+        function generateLeftEstimationTable2(val1, val2, op) {
+            let parts1 = val1.split('.');
+            let parts2 = val2.split('.');
+            
+            let int1 = parts1[0], dec1 = parts1[1] || "";
+            let int2 = parts2[0], dec2 = parts2[1] || "";
+            
+            let maxIntLen = Math.max(int1.length, int2.length);
+            let maxDecLen = Math.max(dec1.length, dec2.length);
+            
+            let paddedInt1 = int1.padStart(maxIntLen, ' ');
+            let paddedInt2 = int2.padStart(maxIntLen, ' ');
+            
+            let rawPaddedDec1 = dec1.padEnd(maxDecLen, '0');
+            let rawPaddedDec2 = dec2.padEnd(maxDecLen, '0');
+            
+            let html = `<table class="text-white border-collapse font-mono text-2xl">`;
+            
+            // Row 1
+            html += `<tr><td class="w-8"></td>`;
+            for(let i=0; i<maxIntLen; i++) {
+                html += `<td class="w-6 h-10 text-center">${paddedInt1[i]===' '?'':paddedInt1[i]}</td>`;
+            }
+            if (maxDecLen > 0) {
+                html += `<td class="w-3 text-yellow-300 font-bold">.</td>`;
+                for(let i=0; i<maxDecLen; i++) {
+                    let isAddedZero = i >= dec1.length;
+                    html += `<td class="w-6 h-10 text-center ${isAddedZero?'text-blue-300 font-bold':''}">${rawPaddedDec1[i]}</td>`;
+                }
+            }
+            html += `</tr>`;
+            
+            // Row 2
+            let opChar = op === 'add' ? '+' : '-';
+            html += `<tr><td class="w-8 text-center text-yellow-300 font-bold">${opChar}</td>`;
+            for(let i=0; i<maxIntLen; i++) {
+                html += `<td class="w-6 h-10 text-center">${paddedInt2[i]===' '?'':paddedInt2[i]}</td>`;
+            }
+            if (maxDecLen > 0) {
+                html += `<td class="w-3 text-yellow-300 font-bold">.</td>`;
+                for(let i=0; i<maxDecLen; i++) {
+                    let isAddedZero = i >= dec2.length;
+                    html += `<td class="w-6 h-10 text-center ${isAddedZero?'text-blue-300 font-bold':''}">${rawPaddedDec2[i]}</td>`;
+                }
+            }
+            html += `</tr>`;
+            
+            // Divider Line
+            let totalCols = maxIntLen + (maxDecLen > 0 ? 1 + maxDecLen : 0) + 1;
+            html += `<tr><td colspan="${totalCols}" class="h-1 border-b-2 border-dashed border-white/40"></td></tr>`;
+            html += `</table>`;
+            
+            return html;
+        }
+
+        function generateRightEstimationTable2(r1, r2, result, op) {
+            let s1 = r1.toString();
+            let s2 = r2.toString();
+            let sRes = result.toString();
+            
+            let maxLen = Math.max(s1.length, s2.length, sRes.length);
+            
+            let p1 = s1.padStart(maxLen, ' ');
+            let p2 = s2.padStart(maxLen, ' ');
+            let pRes = sRes.padStart(maxLen, ' ');
+            
+            let html = `<table class="text-white border-collapse font-mono text-2xl">`;
+            
+            // Row 1
+            html += `<tr><td class="w-8"></td>`;
+            for(let i=0; i<maxLen; i++) {
+                html += `<td class="w-6 h-10 text-center">${p1[i]===' '?'':p1[i]}</td>`;
+            }
+            html += `</tr>`;
+            
+            // Row 2
+            let opChar = op === 'add' ? '+' : '-';
+            html += `<tr><td class="w-8 text-center text-yellow-300 font-bold">${opChar}</td>`;
+            for(let i=0; i<maxLen; i++) {
+                html += `<td class="w-6 h-10 text-center">${p2[i]===' '?'':p2[i]}</td>`;
+            }
+            html += `</tr>`;
+            
+            // Divider Line
+            let totalCols = maxLen + 1;
+            html += `<tr><td colspan="${totalCols}" class="h-1 border-b-2 border-dashed border-white/40"></td></tr>`;
+            
+            // Result Row
+            html += `<tr><td class="w-8"></td>`;
+            for(let i=0; i<maxLen; i++) {
+                html += `<td class="w-6 h-10 text-center text-emerald-400 font-bold">${pRes[i]===' '?'':pRes[i]}</td>`;
+            }
+            html += `</tr>`;
+            html += `</table>`;
+            
+            return html;
+        }
+
+        function generateLeftEstimationTable3(val1, val2, val3) {
+            let parts1 = val1.split('.');
+            let parts2 = val2.split('.');
+            let parts3 = val3.split('.');
+            
+            let int1 = parts1[0], dec1 = parts1[1] || "";
+            let int2 = parts2[0], dec2 = parts2[1] || "";
+            let int3 = parts3[0], dec3 = parts3[1] || "";
+            
+            let maxIntLen = Math.max(int1.length, int2.length, int3.length);
+            let maxDecLen = Math.max(dec1.length, dec2.length, dec3.length);
+            
+            let paddedInt1 = int1.padStart(maxIntLen, ' ');
+            let paddedInt2 = int2.padStart(maxIntLen, ' ');
+            let paddedInt3 = int3.padStart(maxIntLen, ' ');
+            
+            let rawPaddedDec1 = dec1.padEnd(maxDecLen, '0');
+            let rawPaddedDec2 = dec2.padEnd(maxDecLen, '0');
+            let rawPaddedDec3 = dec3.padEnd(maxDecLen, '0');
+            
+            let html = `<table class="text-white border-collapse font-mono text-2xl">`;
+            
+            // Row 1
+            html += `<tr><td class="w-8"></td>`;
+            for(let i=0; i<maxIntLen; i++) html += `<td class="w-6 h-10 text-center">${paddedInt1[i]===' '?'':paddedInt1[i]}</td>`;
+            if (maxDecLen > 0) {
+                html += `<td class="w-3 text-yellow-300 font-bold">.</td>`;
+                for(let i=0; i<maxDecLen; i++) html += `<td class="w-6 h-10 text-center ${i>=dec1.length?'text-blue-300 font-bold':''}">${rawPaddedDec1[i]}</td>`;
+            }
+            html += `</tr>`;
+            
+            // Row 2
+            html += `<tr><td class="w-8 text-center text-yellow-300 font-bold">+</td>`;
+            for(let i=0; i<maxIntLen; i++) html += `<td class="w-6 h-10 text-center">${paddedInt2[i]===' '?'':paddedInt2[i]}</td>`;
+            if (maxDecLen > 0) {
+                html += `<td class="w-3 text-yellow-300 font-bold">.</td>`;
+                for(let i=0; i<maxDecLen; i++) html += `<td class="w-6 h-10 text-center ${i>=dec2.length?'text-blue-300 font-bold':''}">${rawPaddedDec2[i]}</td>`;
+            }
+            html += `</tr>`;
+            
+            // Row 3
+            html += `<tr><td class="w-8"></td>`;
+            for(let i=0; i<maxIntLen; i++) html += `<td class="w-6 h-10 text-center">${paddedInt3[i]===' '?'':paddedInt3[i]}</td>`;
+            if (maxDecLen > 0) {
+                html += `<td class="w-3 text-yellow-300 font-bold">.</td>`;
+                for(let i=0; i<maxDecLen; i++) html += `<td class="w-6 h-10 text-center ${i>=dec3.length?'text-blue-300 font-bold':''}">${rawPaddedDec3[i]}</td>`;
+            }
+            html += `</tr>`;
+            
+            // Divider Line
+            let totalCols = maxIntLen + (maxDecLen > 0 ? 1 + maxDecLen : 0) + 1;
+            html += `<tr><td colspan="${totalCols}" class="h-1 border-b-2 border-dashed border-white/40"></td></tr>`;
+            html += `</table>`;
+            
+            return html;
+        }
+
+        function generateRightEstimationTable3(r1, r2, r3, result) {
+            let s1 = r1.toString();
+            let s2 = r2.toString();
+            let s3 = r3.toString();
+            let sRes = result.toString();
+            
+            let maxLen = Math.max(s1.length, s2.length, s3.length, sRes.length);
+            
+            let p1 = s1.padStart(maxLen, ' ');
+            let p2 = s2.padStart(maxLen, ' ');
+            let p3 = s3.padStart(maxLen, ' ');
+            let pRes = sRes.padStart(maxLen, ' ');
+            
+            let html = `<table class="text-white border-collapse font-mono text-2xl">`;
+            
+            // Row 1
+            html += `<tr><td class="w-8"></td>`;
+            for(let i=0; i<maxLen; i++) html += `<td class="w-6 h-10 text-center">${p1[i]===' '?'':p1[i]}</td>`;
+            html += `</tr>`;
+            
+            // Row 2
+            html += `<tr><td class="w-8 text-center text-yellow-300 font-bold">+</td>`;
+            for(let i=0; i<maxLen; i++) html += `<td class="w-6 h-10 text-center">${p2[i]===' '?'':p2[i]}</td>`;
+            html += `</tr>`;
+            
+            // Row 3
+            html += `<tr><td class="w-8"></td>`;
+            for(let i=0; i<maxLen; i++) html += `<td class="w-6 h-10 text-center">${p3[i]===' '?'':p3[i]}</td>`;
+            html += `</tr>`;
+            
+            // Divider Line
+            let totalCols = maxLen + 1;
+            html += `<tr><td colspan="${totalCols}" class="h-1 border-b-2 border-dashed border-white/40"></td></tr>`;
+            
+            // Result Row
+            html += `<tr><td class="w-8"></td>`;
+            for(let i=0; i<maxLen; i++) html += `<td class="w-6 h-10 text-center text-emerald-400 font-bold">${pRes[i]===' '?'':pRes[i]}</td>`;
+            html += `</tr>`;
+            html += `</table>`;
+            
+            return html;
+        }
+
+        // ==================== ប្រព័ន្ធគ្រប់គ្រងការរក្សាទុក (Local Storage) ====================
+        
+        function saveCurrent() {
+            const titleInput = document.getElementById("saveTitle");
+            let title = titleInput.value.trim();
+            if (title === "") title = "លំហាត់ចំនួនទសភាគ";
+
+            const num1 = document.getElementById("num1").value;
+            const num2 = document.getElementById("num2").value;
+            const num3 = document.getElementById("num3").value;
+            const op = document.getElementById("mathOp").value;
+
+            if (num1 === "" || num2 === "") {
+                alert("សូមបញ្ចូលលេខឱ្យបានគ្រប់គ្រាន់មុននឹងរក្សាទុក!");
+                return;
+            }
+
+            saveItem({
+                id: Date.now(),
+                title: title,
+                tab: currentTab,
+                count: currentNumCount,
+                num1: num1,
+                num2: num2,
+                num3: num3,
+                op: op
+            });
+            titleInput.value = "";
+        }
+
+        function saveItem(item) {
+            savedItems.unshift(item);
+            db.setItem("teacherMichSavedDecimals_L3", JSON.stringify(savedItems));
+            renderSavedList();
+        }
+
+        function renderSavedList() {
+            const container = document.getElementById("savedList");
+            if (!container) return;
+            if (savedItems.length === 0) {
+                container.innerHTML = `
+                <div class="text-center py-8 text-slate-400 text-sm">
+                    មិនទាន់មានលំហាត់រក្សាទុកឡើយ
+                </div>`;
+                return;
+            }
+
+            container.innerHTML = "";
+            savedItems.forEach(item => {
+                let div = document.createElement("div");
+                div.className = "p-3 border border-slate-200 bg-slate-50 hover:bg-slate-100 rounded-xl transition flex flex-col gap-1.5 shadow-sm";
+                
+                let tabBadge = item.tab === 'standard' ? "ជួរឈរ" : "ប៉ាន់ស្មាន";
+                let opChar = item.op === 'add' ? '+' : '-';
+                let displayVal = `${item.num1} ${opChar} ${item.num2}`;
+                if (item.count === 3) displayVal += ` + ${item.num3}`;
+
+                div.innerHTML = `
+                    <div class="flex items-center justify-between">
+                        <span class="font-bold text-slate-800 text-xs truncate max-w-[130px]">${item.title}</span>
+                        <span class="px-2 py-0.5 bg-blue-100 text-blue-700 text-[9px] font-bold rounded">${tabBadge}</span>
+                    </div>
+                    <div class="font-bold text-center text-blue-800 text-sm bg-white p-1.5 rounded border border-slate-100">
+                        ${displayVal}
+                    </div>
+                    <div class="flex items-center justify-end gap-1.5 mt-1">
+                        <button onclick="loadSavedItem(${item.id})" class="px-2.5 py-1.5 bg-blue-600 hover:bg-blue-700 text-white font-bold text-[10px] rounded transition">
+                            📥 បើក
+                        </button>
+                        <button onclick="deleteItem(${item.id})" class="px-2.5 py-1.5 bg-red-100 hover:bg-red-200 text-red-600 font-bold text-[10px] rounded transition">
+                            លុប
+                        </button>
+                    </div>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        function loadSavedItem(id) {
+            const found = savedItems.find(item => item.id === id);
+            if (!found) return;
+
+            document.getElementById("num1").value = found.num1;
+            document.getElementById("num2").value = found.num2;
+            document.getElementById("num3").value = found.num3;
+            document.getElementById("mathOp").value = found.op;
+            document.getElementById("saveTitle").value = found.title;
+
+            switchTab(found.tab);
+            setNumCount(found.count);
+        }
+
+        function deleteItem(id) {
+            savedItems = savedItems.filter(item => item.id !== id);
+            db.setItem("teacherMichSavedDecimals_L3", JSON.stringify(savedItems));
+            renderSavedList();
+        }
+
+        function clearAllSaved() {
+            if (confirm("តើលោកគ្រូពិតជាចង់លុបបញ្ជីលំហាត់រក្សាទុកទាំងអស់មែនទេ?")) {
+                savedItems = [];
+                db.removeItem("teacherMichSavedDecimals_L3");
+                renderSavedList();
+            }
+        }
+    </script>
+</body>
+</html>
